@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Worker dịch DeftBlock: chạy nền khi đăng nhập, tự khởi động lại nếu dừng.
+     Cài:  cp com.deftblock.translate-worker.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/com.deftblock.translate-worker.plist
+     caffeinate -i: Mac không ngủ khi rảnh trong lúc worker chạy (tắt worker thì hết).
+     Gỡ:   launchctl unload ~/Library/LaunchAgents/com.deftblock.translate-worker.plist -->
+<plist version="1.0">
+<dict>
+	<key>Label</key><string>com.deftblock.translate-worker</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/caffeinate</string>
+		<string>-i</string>
+		<string>/usr/bin/python3</string>
+		<string>__WORKER_DIR__/worker.py</string>
+	</array>
+	<key>WorkingDirectory</key><string>__WORKER_DIR__</string>
+	<key>RunAtLoad</key><true/>
+	<key>KeepAlive</key><true/>
+	<key>ThrottleInterval</key><integer>30</integer>
+	<key>ProcessType</key><string>Background</string>
+	<key>StandardOutPath</key><string>__HOME__/Library/Logs/deftblock-worker.out.log</string>
+	<key>StandardErrorPath</key><string>__HOME__/Library/Logs/deftblock-worker.out.log</string>
+</dict>
+</plist>

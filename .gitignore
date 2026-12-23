@@ -1,0 +1,13 @@
+.DS_Store
+._*
+__pycache__/
+*.pyc
+*.log
+*.tmp
+.env*
+*.key
+worker.json
+worker-claude.json
+# Downloaded by the worker from your own site
+worker/names.json
+worker/local_names.json

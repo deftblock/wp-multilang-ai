@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Máy dịch Claude API (claude_engine.py): chạy nền khi đăng nhập, tự khởi động lại nếu dừng.
+     Config: ~/.config/deftblock/worker-claude.json (engine "claude", token máy "Claude Haiku (API)", số tiến trình).
+     Đăng nhập API: `ant auth login` (hồ sơ ~/.config/anthropic).
+     Cài:  sed "s#__WORKER_DIR__#$PWD#g; s#__HOME__#$HOME#g" com.deftblock.translate-worker-claude.plist > ~/Library/LaunchAgents/com.deftblock.translate-worker-claude.plist
+           launchctl load ~/Library/LaunchAgents/com.deftblock.translate-worker-claude.plist
+     Gỡ:   launchctl unload ~/Library/LaunchAgents/com.deftblock.translate-worker-claude.plist -->
+<plist version="1.0">
+<dict>
+	<key>Label</key><string>com.deftblock.translate-worker-claude</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/caffeinate</string>
+		<string>-i</string>
+		<string>/Library/Frameworks/Python.framework/Versions/3.12/bin/python3</string>
+		<string>__WORKER_DIR__/worker.py</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>DB_WORKER_CONFIG</key><string>__HOME__/.config/deftblock/worker-claude.json</string>
+		<key>DB_WORKER_LOG</key><string>__HOME__/Library/Logs/deftblock-worker-claude.log</string>
+	</dict>
+	<key>WorkingDirectory</key><string>__WORKER_DIR__</string>
+	<key>RunAtLoad</key><true/>
+	<key>KeepAlive</key><true/>
+	<key>ThrottleInterval</key><integer>30</integer>
+	<key>StandardOutPath</key><string>__HOME__/Library/Logs/deftblock-worker-claude.out.log</string>
+	<key>StandardErrorPath</key><string>__HOME__/Library/Logs/deftblock-worker-claude.out.log</string>
+</dict>
+</plist>
